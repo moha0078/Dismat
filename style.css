@@ -1,0 +1,1090 @@
+/* ==========================================
+   DISMAT - Design CSS Professionnel
+   Palette inspirée du site officiel
+   ========================================== */
+
+/* ==========================================
+   VARIABLES CSS
+   ========================================== */
+:root {
+    /* Couleurs principales - Inspirées de DISMAT */
+    --primary-blue: #1e3a8a;
+    --primary-orange:#f97316;
+    --accent-yellow: #fbbf24;
+    --dark-blue: #f30707;
+    --light-blue: #fd0303;
+    
+    /* Couleurs secondaires */
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    
+    /* Typographie */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Poppins', 'Inter', sans-serif;
+    
+    /* Espacements */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Ombres */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition-base: 250ms ease-in-out;
+    --transition-slow: 350ms ease-in-out;
+    
+    /* Border radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+}
+
+/* ==========================================
+   RESET & BASE
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--gray-800);
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition-base);
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* ==========================================
+   HEADER & NAVIGATION
+   ========================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+}
+
+header > div {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+header > div > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+/* Logo */
+header > div > div > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: white;
+    transition: transform var(--transition-base);
+}
+
+header > div > div > div:first-child:hover {
+    transform: translateY(-2px);
+}
+
+header > div > div > div:first-child > div {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Navigation Desktop */
+header nav {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+header nav a {
+    color: white;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-md);
+    position: relative;
+    transition: all var(--transition-base);
+}
+
+header nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%;
+    height: 2px;
+    background: var(--primary-orange);
+    transition: transform var(--transition-base);
+}
+
+header nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+header nav a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Menu Mobile Button */
+#mobile-menu-btn {
+    display: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+#mobile-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#mobile-menu-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Menu Mobile */
+#mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) 0;
+    background: var(--primary-blue);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#mobile-menu a {
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+#mobile-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    padding-left: var(--spacing-lg);
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+#accueil {
+    margin-top: 80px;
+    position: relative;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 50%, var(--light-blue) 100%);
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+#accueil::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(249, 115, 22, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+#accueil > div {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+#accueil > div > div {
+    max-width: 800px;
+    text-align: center;
+    margin: 0 auto;
+}
+
+#accueil h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: white;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+#accueil p {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--spacing-xl);
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+#accueil a {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    font-size: 1.125rem;
+    box-shadow: var(--shadow-xl);
+    transition: all var(--transition-base);
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+#accueil a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2xl);
+}
+
+/* ==========================================
+   SECTIONS GÉNÉRALES
+   ========================================== */
+section {
+    padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+section > div {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+    padding-bottom: var(--spacing-md);
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    border-radius: 2px;
+}
+
+/* ==========================================
+   PRÉSENTATION
+   ========================================== */
+section:nth-of-type(2) {
+    background: var(--gray-50);
+}
+
+section:nth-of-type(2) > div > div {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+section:nth-of-type(2) h2 {
+    color: var(--primary-blue);
+}
+
+section:nth-of-type(2) p {
+    font-size: 1.25rem;
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.8;
+}
+
+section:nth-of-type(2) p strong {
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+section:nth-of-type(2) a {
+    display: inline-block;
+    background: var(--primary-blue);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+section:nth-of-type(2) a:hover {
+    background: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================
+   PRODUITS (GRID)
+   ========================================== */
+section:nth-of-type(3) > div > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+section:nth-of-type(3) > div > div > div {
+    background: white;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+}
+
+section:nth-of-type(3) > div > div > div:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl);
+    border-color: var(--primary-orange);
+}
+
+/* Icône produit */
+section:nth-of-type(3) > div > div > div > div:first-child {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+    padding: var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+section:nth-of-type(3) > div > div > div > div:first-child::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+}
+
+section:nth-of-type(3) > div > div > div > div:first-child svg {
+    width: 80px;
+    height: 80px;
+    color: white;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    position: relative;
+    z-index: 1;
+}
+
+/* Contenu produit */
+section:nth-of-type(3) > div > div > div > div:last-child {
+    padding: var(--spacing-lg);
+}
+
+section:nth-of-type(3) > div > div > div h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+section:nth-of-type(3) > div > div > div p {
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+}
+
+section:nth-of-type(3) > div > div > div a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--primary-orange);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+section:nth-of-type(3) > div > div > div a svg {
+    width: 20px;
+    height: 20px;
+    transition: transform var(--transition-base);
+}
+
+section:nth-of-type(3) > div > div > div a:hover {
+    gap: var(--spacing-sm);
+}
+
+section:nth-of-type(3) > div > div > div a:hover svg {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   POURQUOI DISMAT
+   ========================================== */
+#apropos {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+    color: white;
+}
+
+#apropos > div > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: center;
+}
+
+#apropos h2 {
+    color: white;
+    text-align: left;
+    margin-bottom: var(--spacing-lg);
+}
+
+#apropos h2::after {
+    left: 0;
+    transform: none;
+    background: linear-gradient(90deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+}
+
+#apropos ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+#apropos li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+}
+
+#apropos li:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(10px);
+}
+
+#apropos li svg {
+    width: 28px;
+    height: 28px;
+    color: var(--accent-yellow);
+    flex-shrink: 0;
+}
+
+#apropos li span {
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+/* Image section */
+#apropos > div > div > div:last-child {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-2xl);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+#apropos > div > div > div:last-child > div {
+    text-align: center;
+}
+
+#apropos > div > div > div:last-child svg {
+    width: 120px;
+    height: 120px;
+    color: var(--accent-yellow);
+    margin: 0 auto var(--spacing-md);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+#apropos > div > div > div:last-child p {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================
+   NOTRE MISSION
+   ========================================== */
+section:nth-of-type(5) {
+    background: var(--gray-50);
+}
+
+section:nth-of-type(5) > div > div {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+section:nth-of-type(5) p {
+    font-size: 1.25rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+}
+
+section:nth-of-type(5) p:last-child {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-orange);
+    font-style: italic;
+}
+
+/* ==========================================
+   SERVICES (GRID)
+   ========================================== */
+#services > div > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+#services > div > div > div {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+#services > div > div > div:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-blue);
+}
+
+#services > div > div > div > div {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    box-shadow: var(--shadow-lg);
+}
+
+#services > div > div > div svg {
+    width: 40px;
+    height: 40px;
+    color: white;
+}
+
+#services h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: var(--spacing-sm);
+}
+
+#services p {
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CONTACT
+   ========================================== */
+#contact {
+    background: var(--gray-50);
+}
+
+#contact > div > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+}
+
+/* Coordonnées */
+#contact > div > div > div:first-child h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: var(--spacing-lg);
+}
+
+#contact > div > div > div:first-child > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+#contact > div > div > div:first-child > div > div {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+    background: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+#contact > div > div > div:first-child > div > div:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+#contact > div > div > div:first-child > div > div > div:first-child {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#contact > div > div > div:first-child > div > div svg {
+    width: 24px;
+    height: 24px;
+    color: white;
+}
+
+#contact h4 {
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: var(--spacing-xs);
+}
+
+#contact > div > div > div:first-child p,
+#contact > div > div > div:first-child a {
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+#contact > div > div > div:first-child a:hover {
+    color: var(--primary-orange);
+}
+
+/* Formulaire */
+#contact form {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+#contact form > div {
+    margin-bottom: var(--spacing-md);
+}
+
+#contact label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-blue);
+    margin-bottom: var(--spacing-xs);
+}
+
+#contact input,
+#contact select,
+#contact textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+}
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+#contact button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    color: white;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 1.125rem;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-md);
+}
+
+#contact button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ==========================================
+   CTA FINAL
+   ========================================== */
+section:nth-of-type(8) {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+    text-align: center;
+    color: white;
+}
+
+section:nth-of-type(8) h2 {
+    color: white;
+}
+
+section:nth-of-type(8) h2::after {
+    background: linear-gradient(90deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+}
+
+section:nth-of-type(8) p {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xl);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+section:nth-of-type(8) a {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+    font-weight: 700;
+    font-size: 1.125rem;
+    box-shadow: var(--shadow-xl);
+    transition: all var(--transition-base);
+}
+
+section:nth-of-type(8) a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2xl);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+    background: var(--dark-blue);
+    color: white;
+    padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-lg);
+}
+
+footer > div {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+footer > div > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logo footer */
+footer > div > div:first-child > div:first-child > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+footer > div > div:first-child > div:first-child > div:first-child > div {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+}
+
+footer > div > div:first-child > div:first-child > div:first-child span {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+footer > div > div:first-child > div:first-child > p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--spacing-md);
+}
+
+footer > div > div:first-child > div:first-child > div:last-child p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--spacing-xs);
+}
+
+footer > div > div:first-child > div:first-child > div:last-child a:hover {
+    color: var(--primary-orange);
+}
+
+footer h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+footer ul li {
+    color: rgba(255, 255, 255, 0.7);
+    transition: all var(--transition-base);
+}
+
+footer ul li:hover {
+    color: var(--primary-orange);
+    padding-left: var(--spacing-xs);
+}
+
+footer ul a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color var(--transition-base);
+}
+
+footer ul a:hover {
+    color: white;
+}
+
+/* Newsletter */
+footer form {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-md);
+}
+
+footer input {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    color: white;
+    font-family: inherit;
+    transition: all var(--transition-base);
+}
+
+footer input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+footer input:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+footer button[type="submit"] {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+footer button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Copyright */
+footer > div > div:last-child {
+    text-align: center;
+    padding-top: var(--spacing-lg);
+}
+
+footer > div > div:last-child p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+    :root {
+        --spacing-xl: 2.5rem;
+        --spacing-2xl: 3rem;
+    }
+    
+    #apropos > div > div,
+    #contact > div > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    /* Navigation */
+    header > div > div > nav {
+        display: none;
+    }
+    
+    #mobile-menu-btn {
+        display: flex;
+    }
+    
+    #mobile-menu.active {
+        display: flex;
+    }
+    
+    /* Hero */
+    #accueil {
+        min-height: 500px;
+    }
+    
+    /* Sections */
+    section {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+    
+    section h2 {
+        font-size: 2rem;
+    }
+    
+    /* Grilles */
+    section:nth-of-type(3) > div > div,
+    #services > div > div {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    /* Footer */
+    footer > div > div:first-child {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --spacing-md: 1rem;
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+    }
+    
+    header > div > div {
+        height: 70px;
+    }
+    
+    #accueil {
+        margin-top: 70px;
+    }
+}
+
+/* ==========================================
+   UTILITAIRES
+   ========================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--accent-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
